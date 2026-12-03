@@ -13,6 +13,7 @@ services:
     mem_limit: 2g
     memswap_limit: 2g
     healthcheck:
+    # curl --cacert ~/.aws/emulator/9297/ca.pem https://127.0.0.1:9297/__admin/health
       test:
         - CMD
         - curl
