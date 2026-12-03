@@ -1,0 +1,1 @@
+/home/angel/pCloudDrive/docs/FP/DevSecOps/03_Cloud_Ops/aws/TerraformAws.md

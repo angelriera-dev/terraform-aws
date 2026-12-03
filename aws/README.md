@@ -1,1 +1,0 @@
-/home/angel/pCloudDrive/docs/FP/DevSecOps/03_Cloud_Ops/IaC/AWS emulator with docker.md
