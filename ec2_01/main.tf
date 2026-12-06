@@ -1,13 +1,13 @@
 // Pair key
 resource "aws_key_pair" "my_key" {
   key_name   = "id_ed25519"
-  public_key = file("~/.ssh/id_ed25519.pub")
+  public_key = file(var.pub_file)
 }
 
 
 // VPS group
 resource "aws_security_group" "web" {
-  name   = "VPC_group"
+  name = "VPC_group"
   ingress {
     from_port   = 22
     to_port     = 22

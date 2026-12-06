@@ -1,7 +1,9 @@
 
+
+
 provider "aws" {
-  region  = "us-east-1"
-  insecure = true  # certificado auto-firmado del emulador
+  region   = var.aws_region
+  insecure = true # certificado auto-firmado del emulador
 
   skip_credentials_validation = true
   skip_metadata_api_check     = true
@@ -9,15 +11,15 @@ provider "aws" {
   skip_region_validation      = true
 
   endpoints {
-    ec2        = "https://127.0.0.1:9297"
-    s3         = "https://127.0.0.1:9297"
-    iam        = "https://127.0.0.1:9297"
-    sts        = "https://127.0.0.1:9297"
-    cloudwatch = "https://127.0.0.1:9297"
-    logs       = "https://127.0.0.1:9297"
-    events     = "https://127.0.0.1:9297"
-    sns        = "https://127.0.0.1:9297"
-    lambda     = "https://127.0.0.1:9297"
+    ec2        = var.aws_endpoint
+    s3         = var.aws_endpoint
+    iam        = var.aws_endpoint
+    sts        = var.aws_endpoint
+    cloudwatch = var.aws_endpoint
+    logs       = var.aws_endpoint
+    events     = var.aws_endpoint
+    sns        = var.aws_endpoint
+    lambda     = var.aws_endpoint
   }
 }
 
