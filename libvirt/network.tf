@@ -21,3 +21,6 @@ resource "libvirt_network" "NAT" {
     }
   ]
 }
+
+
+
