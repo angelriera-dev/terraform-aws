@@ -8,7 +8,7 @@ terraform {
 
 provider "libvirt" {
   uri = "qemu:///system"
-  # uri = "qemu+ssh://user@host/system" # Remote SSH connection
+ # uri = "qemu+ssh://user@host/system" # Remote SSH connection
 }
 
 
@@ -17,7 +17,7 @@ resource "libvirt_pool" "default" {
   type = "dir"
 
   target = {
-    path = "/var/lib/libvirt/tf"
+    path = "/var/lib/libvirt/images"
   }
 }
 

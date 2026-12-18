@@ -1,6 +1,6 @@
 
-resource "libvirt_volume" "debian_base" {
-  name   = "debian-base.qcow2"
+resource "libvirt_volume" "debian_cloud_base" {
+  name   = "debian_cloud_base.qcow2"
   pool   = var.libvirt_pool
   target = { format = { type = "qcow2" } }
 
@@ -11,6 +11,20 @@ resource "libvirt_volume" "debian_base" {
     }
   }
 }
+
+
+resource "libvirt_volume" "debian_base" {
+  name   = "debian-base.qcow2"
+  pool   = var.libvirt_pool
+  target = { format = { type = "qcow2" } }
+
+  create = {
+    content = {
+      url = "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-amd64.qcow2"
+    }
+  }
+}
+
 
 
 
@@ -27,18 +41,5 @@ resource "libvirt_volume" "debian_disk" {
     format = { type = "qcow2" }
   }
 }
-
-resource "libvirt_volume" "debian_seed_volume" {
-  name   = "debian-cloudinit.iso"
-  pool   = var.libvirt_pool
-  target = { format = { type = "iso" } }
-
-  create = {
-    content = {
-      url = libvirt_cloudinit_disk.debian_init.path
-    }
-  }
-}
-
 
 

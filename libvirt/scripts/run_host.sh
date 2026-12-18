@@ -31,7 +31,9 @@ fi
 # Evita intentar redefinir un dominio ya existente
 if sudo virsh -c qemu:///system dominfo "$name" >/dev/null 2>&1; then
   echo "El dominio $name ya existe. Para iniciarlo: sudo virsh -c qemu:///system start $name"
-  virt-viewer --connect qemu:///system local_cloud
+  # virsh -c qemu:///system attach-disk local_cloud $iso_url sda --type cdrom --mode readonly --live --config
+  sudo virsh -c qemu:///system change-media local_cloud sda $iso --insert --live --config
+  # virt-viewer --connect qemu:///system local_cloud
   exit 0
 fi
 

@@ -68,4 +68,17 @@ resource "libvirt_cloudinit_disk" "debian_init" {
 
 
 
+resource "libvirt_volume" "debian_seed_volume" {
+  name   = "debian-cloudinit.iso"
+  pool   = var.libvirt_pool
+  target = { format = { type = "iso" } }
+
+  create = {
+    content = {
+      url = libvirt_cloudinit_disk.debian_init.path
+    }
+  }
+}
+
+
 
