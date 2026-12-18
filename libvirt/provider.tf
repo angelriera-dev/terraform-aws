@@ -17,7 +17,7 @@ resource "libvirt_pool" "default" {
   type = "dir"
 
   target = {
-    path = "/var/lib/libvirt/images"
+    path = "/var/lib/libvirt/tf_lab/"
   }
 }
 
